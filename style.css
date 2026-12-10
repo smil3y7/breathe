@@ -34,3 +34,10 @@ main{display:grid;gap:1.5rem}
 .details p,.details ul{margin:.25rem 0}
 footer{margin-top:2rem;color:var(--soft);font-size:.85rem}
 @media(prefers-reduced-motion:reduce){#fill{transition-property:background-color;transform:scale(.8)}}
+#version{text-align:center}
+#cues{display:flex;gap:1.5rem}
+#cues input{accent-color:var(--in)}
+#vibrateLabel[hidden]{display:none}
+.focus header,.focus #list,.focus footer,.focus #name,.focus #cues,.focus #stage label{display:none}
+.focus{padding-bottom:env(safe-area-inset-bottom)}
+.focus #stage{min-height:100vh;min-height:100dvh;justify-content:center;border:0;background:none}

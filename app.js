@@ -6,6 +6,8 @@ const TECHNIQUES = [
   { id:'long',    rounds:12, phases:[['in',4],['out',6]] },
   { id:'sigh',    rounds:5,  phases:[['in',2],['in2',1],['out',6]] }
 ];
+const VERSION = '1.2.0';
+const TONE = { in:523, in2:659, hold:440, out:330, rest:392, done:784 };
 const SIZE = { in:.85, in2:1, hold:null, out:.45, rest:null };
 const COLOR = { in:'--in', in2:'--in', hold:'--hold', out:'--out', rest:'--hold' };
 const $ = s => document.querySelector(s);
@@ -13,7 +15,7 @@ const store = {
   get(k){ try { return localStorage.getItem(k) } catch { return null } },
   set(k,v){ try { localStorage.setItem(k,v) } catch {} }
 };
-let dict = {}, langs = [], tech = TECHNIQUES[0], timer = null, lock = null, open = null, log = [];
+let dict = {}, langs = [], tech = TECHNIQUES[0], timer = null, lock = null, open = null, audio = null;
 
 const t = k => dict.ui[k] ?? k;
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
@@ -29,10 +31,21 @@ function render(){
     return `<div class="item${x === tech ? ' active' : ''}"><button type="button" data-id="${x.id}" aria-expanded="${isOpen}"><span class="title">${d.name}</span><span class="rhythm" aria-hidden="true">${x.phases.map(([p,s]) => `<i class="${p}" style="flex:${s}"></i>`).join('')}</span></button>${isOpen ? `<div class="details"><p>${pattern}</p>${details}</div>` : ''}</div>`;
   }).join('');
   $('#name').textContent = dict.techniques[tech.id].name;
-  const code = document.documentElement.lang;
-  $('#version').textContent = `${t('version')} ${log[0].version}, ${t('changelog')}`;
-  $('#log').innerHTML = log.map(v => `<p>${v.version} (${v.date})</p><ul>${(v.changes[code] || v.changes.en).map(c => `<li>${c}</li>`).join('')}</ul>`).join('');
+  $('#version').textContent = `${t('version')} ${VERSION}`;
   if (!timer) reset();
+}
+
+// kratek ton in vibriranje ob menjavi faze
+function cue(p){
+  if ($('#vibrate').checked) navigator.vibrate?.(p === 'done' ? [150,100,150] : 120);
+  if (!$('#sound').checked || !audio || !TONE[p]) return;
+  const o = audio.createOscillator(), g = audio.createGain(), now = audio.currentTime;
+  o.frequency.value = TONE[p];
+  g.gain.setValueAtTime(.0001, now);
+  g.gain.exponentialRampToValueAtTime(.2, now + .03);
+  g.gain.exponentialRampToValueAtTime(.0001, now + .5);
+  o.connect(g).connect(audio.destination);
+  o.start(now); o.stop(now + .55);
 }
 
 function reset(msg = 'ready'){
@@ -42,6 +55,10 @@ function reset(msg = 'ready'){
   $('#phase').textContent = t(msg);
   $('#count').textContent = ''; $('#progress').textContent = '';
   $('#start').textContent = t('start');
+  if (document.body.classList.contains('focus')) {
+    document.body.classList.remove('focus');
+    $('#stage').scrollIntoView({block:'nearest'});
+  }
 }
 
 async function keepAwake(){
@@ -52,7 +69,9 @@ function start(){
   const rounds = Math.min(60, Math.max(1, parseInt($('#rounds').value) || tech.rounds));
   $('#rounds').value = rounds;
   open = null; render();
-  $('#stage').scrollIntoView({block:'nearest', behavior:'smooth'});
+  try { audio ??= new AudioContext(); audio.resume() } catch {}
+  document.body.classList.add('focus');
+  scrollTo(0, 0);
   // 3 s priprave, nato vse faze vseh krogov
   const steps = [{p:'prepare', s:3, r:1}];
   for (let r = 1; r <= rounds; r++) tech.phases.forEach(([p,s]) => steps.push({p,s,r}));
@@ -61,7 +80,8 @@ function start(){
     const now = Date.now();
     if (now >= end) {
       const step = steps[++i];
-      if (!step) return reset('done');
+      if (!step) { cue('done'); return reset('done') }
+      cue(step.p);
       end += step.s * 1000;
       const f = $('#fill');
       f.style.transitionDuration = step.s + 's';
@@ -104,7 +124,13 @@ function setTheme(m){
   $('#lang').innerHTML = langs.map(l => `<option value="${l.code}">${l.label}</option>`).join('');
   tech = TECHNIQUES.find(x => x.id === store.get('tech')) || TECHNIQUES[0];
   $('#rounds').value = tech.rounds;
-  log = await (await fetch('changelog.json')).json();
+  for (const id of ['sound','vibrate']) {
+    const el = $('#' + id);
+    el.checked = store.get(id) !== 'off';
+    el.onchange = () => store.set(id, el.checked ? 'on' : 'off');
+  }
+  $('#vibrateLabel').hidden = !navigator.vibrate;
+  addEventListener('keydown', e => { if (e.key === 'Escape' && timer) reset() });
   await setLang(store.get('lang') || navigator.language.slice(0,2));
 
   $('#lang').onchange = e => setLang(e.target.value);

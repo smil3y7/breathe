@@ -1,7 +1,78 @@
-{"ui":{"language":"Language","version":"Version","changelog":"changelog","theme":"Light or dark theme","rounds":"Rounds","start":"Start","stop":"Stop","ready":"Ready?","prepare":"Get ready","done":"Done","round":"Round {n} of {total}","in":"Inhale","in2":"Sip more air","hold":"Hold","out":"Exhale","rest":"Pause","purpose":"Purpose","how":"How to breathe","benefits":"Possible benefits","caution":"Caution","safety":"Practise sitting or lying down, never while driving or in water. If you feel dizzy, stop and breathe normally. If you have heart or lung disease, are pregnant or have panic attacks, ask a doctor first. This app is not a medical device."},
-"techniques":{
-"box":{"name":"Box breathing","purpose":"Calm and focus, for example before a talk or an important task.","how":"Keep all four phases equal. Breathe through your nose, gently and without strain.","benefits":["Helps direct your attention","May reduce the feeling of stress"],"caution":"If holding feels uncomfortable, choose another technique."},
-"478":{"name":"4-7-8 breathing","purpose":"Winding down in the evening and before sleep.","how":"Inhale through your nose, hold, then exhale slowly through your mouth with a soft whoosh.","benefits":["The long exhale encourages relaxation","May make falling asleep easier"],"caution":"Do no more than 4 rounds at first."},
-"coherent":{"name":"Coherent breathing","purpose":"A steady rhythm of about six breaths a minute.","how":"Breathe gently through your nose into your belly, with no pauses.","benefits":["May increase heart rate variability","Suits daily practice"],"caution":"Do not breathe too deeply."},
-"long":{"name":"Extended exhale","purpose":"Simple calming, good for beginners.","how":"Inhale through your nose and make the exhale longer and soft.","benefits":["Helps slow your breathing","May ease tension"],"caution":"If you run short of air, breathe at your own pace."},
-"sigh":{"name":"Physiological sigh","purpose":"Quick relief in a tense moment.","how":"Inhale through your nose, add a short second sip, then exhale long through your mouth.","benefits":["May quickly lower tension","Takes a few minutes or less"],"caution":"Keep the second inhale small and unforced."}}}
+{
+ "ui": {
+  "language": "Language",
+  "version": "Version",
+  "theme": "Light or dark theme",
+  "rounds": "Rounds",
+  "start": "Start",
+  "stop": "Stop",
+  "ready": "Ready?",
+  "prepare": "Get ready",
+  "done": "Done",
+  "round": "Round {n} of {total}",
+  "in": "Inhale",
+  "in2": "Sip more air",
+  "hold": "Hold",
+  "out": "Exhale",
+  "rest": "Pause",
+  "purpose": "Purpose",
+  "how": "How to breathe",
+  "benefits": "Possible benefits",
+  "caution": "Caution",
+  "safety": "Practise sitting or lying down, never while driving or in water. If you feel dizzy, stop and breathe normally. If you have heart or lung disease, are pregnant or have panic attacks, ask a doctor first. This app is not a medical device.",
+  "sound": "Sound",
+  "vibration": "Vibration"
+ },
+ "techniques": {
+  "box": {
+   "name": "Box breathing",
+   "purpose": "Calm and focus, for example before a talk or an important task.",
+   "how": "Keep all four phases equal. Breathe through your nose, gently and without strain.",
+   "benefits": [
+    "Helps direct your attention",
+    "May reduce the feeling of stress"
+   ],
+   "caution": "If holding feels uncomfortable, choose another technique."
+  },
+  "478": {
+   "name": "4-7-8 breathing",
+   "purpose": "Winding down in the evening and before sleep.",
+   "how": "Inhale through your nose, hold, then exhale slowly through your mouth with a soft whoosh.",
+   "benefits": [
+    "The long exhale encourages relaxation",
+    "May make falling asleep easier"
+   ],
+   "caution": "Do no more than 4 rounds at first."
+  },
+  "coherent": {
+   "name": "Coherent breathing",
+   "purpose": "A steady rhythm of about six breaths a minute.",
+   "how": "Breathe gently through your nose into your belly, with no pauses.",
+   "benefits": [
+    "May increase heart rate variability",
+    "Suits daily practice"
+   ],
+   "caution": "Do not breathe too deeply."
+  },
+  "long": {
+   "name": "Extended exhale",
+   "purpose": "Simple calming, good for beginners.",
+   "how": "Inhale through your nose and make the exhale longer and soft.",
+   "benefits": [
+    "Helps slow your breathing",
+    "May ease tension"
+   ],
+   "caution": "If you run short of air, breathe at your own pace."
+  },
+  "sigh": {
+   "name": "Physiological sigh",
+   "purpose": "Quick relief in a tense moment.",
+   "how": "Inhale through your nose, add a short second sip, then exhale long through your mouth.",
+   "benefits": [
+    "May quickly lower tension",
+    "Takes a few minutes or less"
+   ],
+   "caution": "Keep the second inhale small and unforced."
+  }
+ }
+}

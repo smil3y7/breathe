@@ -1,7 +1,78 @@
-{"ui":{"language":"Jezik","version":"Različica","changelog":"dnevnik sprememb","theme":"Svetla ali temna tema","rounds":"Število krogov","start":"Začni","stop":"Ustavi","ready":"Pripravljeni?","prepare":"Pripravite se","done":"Končano","round":"Krog {n} od {total}","in":"Vdih","in2":"Še en vdih","hold":"Zadržite","out":"Izdih","rest":"Premor","purpose":"Namen","how":"Kako dihati","benefits":"Možne koristi","caution":"Opozorilo","safety":"Vadite sede ali leže, nikoli med vožnjo ali v vodi. Ob vrtoglavici prenehajte in dihajte normalno. Pri boleznih srca ali pljuč, nosečnosti ali paniki se prej posvetujte z zdravnikom. Aplikacija ni medicinski pripomoček."},
-"techniques":{
-"box":{"name":"Kvadratno dihanje","purpose":"Umiritev in zbranost, na primer pred nastopom ali pomembnim opravilom.","how":"Vse štiri faze naj bodo enako dolge. Dihajte skozi nos, mirno in brez napora.","benefits":["Pomaga usmeriti pozornost","Lahko zmanjša občutek stresa"],"caution":"Če je zadrževanje neprijetno, ga skrajšajte ali izberite drugo tehniko."},
-"478":{"name":"Dihanje 4-7-8","purpose":"Sprostitev zvečer in pred spanjem.","how":"Vdihnite skozi nos, zadržite, nato počasi izdihnite skozi usta z rahlim šumom.","benefits":["Dolg izdih spodbuja sproščanje","Lahko olajša uspavanje"],"caution":"Na začetku naredite največ 4 kroge."},
-"coherent":{"name":"Koherentno dihanje","purpose":"Enakomeren ritem približno šestih vdihov na minuto.","how":"Nežno dihajte skozi nos v trebuh, brez premorov med vdihom in izdihom.","benefits":["Lahko poveča variabilnost srčnega utripa","Primerno za vsakodnevno vadbo"],"caution":"Ne vdihujte pregloboko."},
-"long":{"name":"Podaljšan izdih","purpose":"Preprosta pomiritev, primerna za začetnike.","how":"Vdihnite skozi nos, izdih naj bo daljši in mehak.","benefits":["Pomaga upočasniti dihanje","Lahko zmanjša napetost"],"caution":"Če vam zmanjkuje sape, dihajte po svoje."},
-"sigh":{"name":"Fiziološki vzdih","purpose":"Hitra razbremenitev v napetem trenutku.","how":"Vdihnite skozi nos, dodajte še kratek vdih in dolgo izdihnite skozi usta.","benefits":["Hitro lahko zmanjša občutek napetosti","Vzame le nekaj minut ali manj"],"caution":"Drugi vdih naj bo majhen in brez siljenja."}}}
+{
+ "ui": {
+  "language": "Jezik",
+  "version": "Različica",
+  "theme": "Svetla ali temna tema",
+  "rounds": "Število krogov",
+  "start": "Začni",
+  "stop": "Ustavi",
+  "ready": "Pripravljeni?",
+  "prepare": "Pripravite se",
+  "done": "Končano",
+  "round": "Krog {n} od {total}",
+  "in": "Vdih",
+  "in2": "Še en vdih",
+  "hold": "Zadržite",
+  "out": "Izdih",
+  "rest": "Premor",
+  "purpose": "Namen",
+  "how": "Kako dihati",
+  "benefits": "Možne koristi",
+  "caution": "Opozorilo",
+  "safety": "Vadite sede ali leže, nikoli med vožnjo ali v vodi. Ob vrtoglavici prenehajte in dihajte normalno. Pri boleznih srca ali pljuč, nosečnosti ali paniki se prej posvetujte z zdravnikom. Aplikacija ni medicinski pripomoček.",
+  "sound": "Zvok",
+  "vibration": "Vibriranje"
+ },
+ "techniques": {
+  "box": {
+   "name": "Kvadratno dihanje",
+   "purpose": "Umiritev in zbranost, na primer pred nastopom ali pomembnim opravilom.",
+   "how": "Vse štiri faze naj bodo enako dolge. Dihajte skozi nos, mirno in brez napora.",
+   "benefits": [
+    "Pomaga usmeriti pozornost",
+    "Lahko zmanjša občutek stresa"
+   ],
+   "caution": "Če je zadrževanje neprijetno, ga skrajšajte ali izberite drugo tehniko."
+  },
+  "478": {
+   "name": "Dihanje 4-7-8",
+   "purpose": "Sprostitev zvečer in pred spanjem.",
+   "how": "Vdihnite skozi nos, zadržite, nato počasi izdihnite skozi usta z rahlim šumom.",
+   "benefits": [
+    "Dolg izdih spodbuja sproščanje",
+    "Lahko olajša uspavanje"
+   ],
+   "caution": "Na začetku naredite največ 4 kroge."
+  },
+  "coherent": {
+   "name": "Koherentno dihanje",
+   "purpose": "Enakomeren ritem približno šestih vdihov na minuto.",
+   "how": "Nežno dihajte skozi nos v trebuh, brez premorov med vdihom in izdihom.",
+   "benefits": [
+    "Lahko poveča variabilnost srčnega utripa",
+    "Primerno za vsakodnevno vadbo"
+   ],
+   "caution": "Ne vdihujte pregloboko."
+  },
+  "long": {
+   "name": "Podaljšan izdih",
+   "purpose": "Preprosta pomiritev, primerna za začetnike.",
+   "how": "Vdihnite skozi nos, izdih naj bo daljši in mehak.",
+   "benefits": [
+    "Pomaga upočasniti dihanje",
+    "Lahko zmanjša napetost"
+   ],
+   "caution": "Če vam zmanjkuje sape, dihajte po svoje."
+  },
+  "sigh": {
+   "name": "Fiziološki vzdih",
+   "purpose": "Hitra razbremenitev v napetem trenutku.",
+   "how": "Vdihnite skozi nos, dodajte še kratek vdih in dolgo izdihnite skozi usta.",
+   "benefits": [
+    "Hitro lahko zmanjša občutek napetosti",
+    "Vzame le nekaj minut ali manj"
+   ],
+   "caution": "Drugi vdih naj bo majhen in brez siljenja."
+  }
+ }
+}

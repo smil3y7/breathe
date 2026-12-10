@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 (2026-12-10)
+- Zvočni signali in vibriranje ob menjavi faze, z možnostjo izklopa
+- Način osredotočenosti med vajo
+- Različica sredinsko poravnana; dnevnik sprememb ni več prikazan v aplikaciji
+
 ## 1.1.0 (2026-12-10)
 - Opisi tehnik se odprejo ob kliku na tehniko
 - Prikazovalnik in zagon sta v okvirju pod izborom

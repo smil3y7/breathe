@@ -15,6 +15,6 @@
 Dodaj vrstico v `TECHNIQUES` v `app.js` in opis z istim id v vsak jezik.
 
 ## Nova različica
-Dodaj vnos na vrh `changelog.json` in v `CHANGELOG.md`.
+Povečaj `VERSION` v `app.js` in dodaj vnos v `CHANGELOG.md`.
 
 Po spremembah za uporabo brez povezave povečaj `CACHE` v `sw.js`.
