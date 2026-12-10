@@ -13,7 +13,7 @@ const store = {
   get(k){ try { return localStorage.getItem(k) } catch { return null } },
   set(k,v){ try { localStorage.setItem(k,v) } catch {} }
 };
-let dict = {}, langs = [], tech = TECHNIQUES[0], timer = null, lock = null;
+let dict = {}, langs = [], tech = TECHNIQUES[0], timer = null, lock = null, open = null, log = [];
 
 const t = k => dict.ui[k] ?? k;
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
@@ -22,11 +22,16 @@ function render(){
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
   $('#lang').setAttribute('aria-label', t('language'));
   $('#theme').setAttribute('aria-label', t('theme'));
-  $('#list').innerHTML = TECHNIQUES.map(x => `<button type="button" data-id="${x.id}" aria-pressed="${x===tech}">${dict.techniques[x.id].name}<span class="rhythm" aria-hidden="true">${x.phases.map(([p,s]) => `<i class="${p}" style="flex:${s}"></i>`).join('')}</span></button>`).join('');
-  const d = dict.techniques[tech.id];
-  const pattern = tech.phases.map(([p,s]) => `${t(p)} ${s} s`).join(', ');
-  $('#info').innerHTML = `<h2>${d.name}</h2><p>${pattern}</p>` +
-    ['purpose','how','benefits','caution'].map(k => `<h3>${t(k)}</h3>` + (Array.isArray(d[k]) ? `<ul>${d[k].map(i => `<li>${i}</li>`).join('')}</ul>` : `<p>${d[k]}</p>`)).join('');
+  $('#list').innerHTML = TECHNIQUES.map(x => {
+    const d = dict.techniques[x.id], isOpen = x.id === open;
+    const pattern = x.phases.map(([p,s]) => `${t(p)} ${s} s`).join(', ');
+    const details = ['purpose','how','benefits','caution'].map(k => `<h3>${t(k)}</h3>` + (Array.isArray(d[k]) ? `<ul>${d[k].map(i => `<li>${i}</li>`).join('')}</ul>` : `<p>${d[k]}</p>`)).join('');
+    return `<div class="item${x === tech ? ' active' : ''}"><button type="button" data-id="${x.id}" aria-expanded="${isOpen}"><span class="title">${d.name}</span><span class="rhythm" aria-hidden="true">${x.phases.map(([p,s]) => `<i class="${p}" style="flex:${s}"></i>`).join('')}</span></button>${isOpen ? `<div class="details"><p>${pattern}</p>${details}</div>` : ''}</div>`;
+  }).join('');
+  $('#name').textContent = dict.techniques[tech.id].name;
+  const code = document.documentElement.lang;
+  $('#version').textContent = `${t('version')} ${log[0].version}, ${t('changelog')}`;
+  $('#log').innerHTML = log.map(v => `<p>${v.version} (${v.date})</p><ul>${(v.changes[code] || v.changes.en).map(c => `<li>${c}</li>`).join('')}</ul>`).join('');
   if (!timer) reset();
 }
 
@@ -46,6 +51,8 @@ async function keepAwake(){
 function start(){
   const rounds = Math.min(60, Math.max(1, parseInt($('#rounds').value) || tech.rounds));
   $('#rounds').value = rounds;
+  open = null; render();
+  $('#stage').scrollIntoView({block:'nearest', behavior:'smooth'});
   // 3 s priprave, nato vse faze vseh krogov
   const steps = [{p:'prepare', s:3, r:1}];
   for (let r = 1; r <= rounds; r++) tech.phases.forEach(([p,s]) => steps.push({p,s,r}));
@@ -97,11 +104,17 @@ function setTheme(m){
   $('#lang').innerHTML = langs.map(l => `<option value="${l.code}">${l.label}</option>`).join('');
   tech = TECHNIQUES.find(x => x.id === store.get('tech')) || TECHNIQUES[0];
   $('#rounds').value = tech.rounds;
+  log = await (await fetch('changelog.json')).json();
   await setLang(store.get('lang') || navigator.language.slice(0,2));
 
   $('#lang').onchange = e => setLang(e.target.value);
   $('#theme').onclick = () => { const m = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; setTheme(m); store.set('theme', m) };
-  $('#list').onclick = e => { const b = e.target.closest('button'); if (b) select(b.dataset.id) };
+  $('#list').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    const id = b.dataset.id;
+    open = open === id ? null : id;
+    if (id !== tech.id) select(id); else render();
+    $(`[data-id="${id}"]`).focus({preventScroll:true});
+  };
   $('#start').onclick = () => timer ? reset() : start();
   document.addEventListener('visibilitychange', () => { if (timer && !document.hidden) keepAwake() });
   navigator.serviceWorker?.register('sw.js');

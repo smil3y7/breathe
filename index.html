@@ -20,14 +20,17 @@
 <main>
   <nav id="list"></nav>
   <section id="stage">
+    <h2 id="name"></h2>
     <div class="orb"><div id="fill"></div><div class="center" aria-live="polite"><strong id="phase"></strong><span id="count"></span></div></div>
     <p id="progress"></p>
     <label><span data-t="rounds"></span> <input id="rounds" type="number" min="1" max="60" inputmode="numeric"></label>
     <button id="start" type="button"></button>
   </section>
-  <article id="info"></article>
 </main>
-<footer data-t="safety"></footer>
+<footer>
+  <p data-t="safety"></p>
+  <details><summary id="version"></summary><div id="log"></div></details>
+</footer>
 <script src="app.js"></script>
 </body>
 </html>
