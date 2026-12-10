@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.0 (2026-12-10)
+- Nova ikona (val dihanja), tudi v glavi aplikacije
+
 ## 1.6.0 (2026-12-10)
 - Premor in nadaljevanje
 - Zaključni zaslon z gumbom Ponovi

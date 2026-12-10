@@ -6,7 +6,7 @@ const TECHNIQUES = [
   { id:'long',    rounds:12, phases:[['in',4],['out',6]] },
   { id:'sigh',    rounds:5,  phases:[['in',2],['in2',1],['out',6]] }
 ];
-const VERSION = '1.6.0';
+const VERSION = '1.7.0';
 const TONE = { in:523, in2:659, hold:440, out:330, rest:392, done:784 };
 const SIZE = { in:.85, in2:1, hold:null, out:.45, rest:null };
 const COLOR = { in:'--in', in2:'--in', hold:'--hold', out:'--out', rest:'--hold' };

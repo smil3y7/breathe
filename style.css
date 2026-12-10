@@ -68,3 +68,4 @@ header .icon,#list .info{display:grid;place-items:center}
 #default{font-size:.85rem;color:var(--soft)}
 .focus #default{display:none}
 #again{background:var(--ink);color:var(--bg)}
+h1{display:flex;align-items:center;gap:.6rem}
