@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.0 (2026-12-10)
+- Opis tehnike se odpre v oknu od spodaj (gumb ⓘ); predvajalnik ostane na mestu
+
 ## 1.2.0 (2026-12-10)
 - Zvočni signali in vibriranje ob menjavi faze, z možnostjo izklopa
 - Način osredotočenosti med vajo

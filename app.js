@@ -6,7 +6,7 @@ const TECHNIQUES = [
   { id:'long',    rounds:12, phases:[['in',4],['out',6]] },
   { id:'sigh',    rounds:5,  phases:[['in',2],['in2',1],['out',6]] }
 ];
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 const TONE = { in:523, in2:659, hold:440, out:330, rest:392, done:784 };
 const SIZE = { in:.85, in2:1, hold:null, out:.45, rest:null };
 const COLOR = { in:'--in', in2:'--in', hold:'--hold', out:'--out', rest:'--hold' };
@@ -15,7 +15,7 @@ const store = {
   get(k){ try { return localStorage.getItem(k) } catch { return null } },
   set(k,v){ try { localStorage.setItem(k,v) } catch {} }
 };
-let dict = {}, langs = [], tech = TECHNIQUES[0], timer = null, lock = null, open = null, audio = null;
+let dict = {}, langs = [], tech = TECHNIQUES[0], timer = null, lock = null, shown = null, audio = null;
 
 const t = k => dict.ui[k] ?? k;
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
@@ -25,10 +25,8 @@ function render(){
   $('#lang').setAttribute('aria-label', t('language'));
   $('#theme').setAttribute('aria-label', t('theme'));
   $('#list').innerHTML = TECHNIQUES.map(x => {
-    const d = dict.techniques[x.id], isOpen = x.id === open;
-    const pattern = x.phases.map(([p,s]) => `${t(p)} ${s} s`).join(', ');
-    const details = ['purpose','how','benefits','caution'].map(k => `<h3>${t(k)}</h3>` + (Array.isArray(d[k]) ? `<ul>${d[k].map(i => `<li>${i}</li>`).join('')}</ul>` : `<p>${d[k]}</p>`)).join('');
-    return `<div class="item${x === tech ? ' active' : ''}"><button type="button" data-id="${x.id}" aria-expanded="${isOpen}"><span class="title">${d.name}</span><span class="rhythm" aria-hidden="true">${x.phases.map(([p,s]) => `<i class="${p}" style="flex:${s}"></i>`).join('')}</span></button>${isOpen ? `<div class="details"><p>${pattern}</p>${details}</div>` : ''}</div>`;
+    const name = dict.techniques[x.id].name;
+    return `<div class="item${x === tech ? ' active' : ''}"><button type="button" class="pick" data-id="${x.id}" aria-pressed="${x === tech}"><span class="title">${name}</span><span class="rhythm" aria-hidden="true">${x.phases.map(([p,s]) => `<i class="${p}" style="flex:${s}"></i>`).join('')}</span></button><button type="button" class="info" data-info="${x.id}" aria-label="${t('info')}: ${name}">ⓘ</button></div>`;
   }).join('');
   $('#name').textContent = dict.techniques[tech.id].name;
   $('#version').textContent = `${t('version')} ${VERSION}`;
@@ -68,7 +66,6 @@ async function keepAwake(){
 function start(){
   const rounds = Math.min(60, Math.max(1, parseInt($('#rounds').value) || tech.rounds));
   $('#rounds').value = rounds;
-  open = null; render();
   try { audio ??= new AudioContext(); audio.resume() } catch {}
   document.body.classList.add('focus');
   scrollTo(0, 0);
@@ -95,6 +92,16 @@ function start(){
   timer = setInterval(tick, 100); tick();
   $('#start').textContent = t('stop');
   keepAwake();
+}
+
+function showInfo(id){
+  shown = TECHNIQUES.find(x => x.id === id);
+  const d = dict.techniques[id];
+  $('#sheetTitle').textContent = d.name;
+  $('#sheetBody').innerHTML = `<p>${shown.phases.map(([p,s]) => `${t(p)} ${s} s`).join(', ')}</p>` +
+    ['purpose','how','benefits','caution'].map(k => `<h3>${t(k)}</h3>` + (Array.isArray(d[k]) ? `<ul>${d[k].map(i => `<li>${i}</li>`).join('')}</ul>` : `<p>${d[k]}</p>`)).join('');
+  $('#sheet').showModal();
+  $('#sheet').scrollTop = 0;
 }
 
 function select(id){
@@ -135,11 +142,19 @@ function setTheme(m){
 
   $('#lang').onchange = e => setLang(e.target.value);
   $('#theme').onclick = () => { const m = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; setTheme(m); store.set('theme', m) };
-  $('#list').onclick = e => { const b = e.target.closest('button'); if (!b) return;
-    const id = b.dataset.id;
-    open = open === id ? null : id;
-    if (id !== tech.id) select(id); else render();
-    $(`[data-id="${id}"]`).focus({preventScroll:true});
+  $('#list').onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.info) return showInfo(b.dataset.info);
+    select(b.dataset.id);
+    $(`[data-id="${tech.id}"]`).focus({preventScroll:true});
+  };
+  $('#close').onclick = () => $('#sheet').close();
+  $('#sheet').onclick = e => { if (e.target.id === 'sheet') e.target.close() };
+  $('#go').onclick = () => {
+    $('#sheet').close();
+    if (shown !== tech) select(shown.id);
+    start();
   };
   $('#start').onclick = () => timer ? reset() : start();
   document.addEventListener('visibilitychange', () => { if (timer && !document.hidden) keepAwake() });

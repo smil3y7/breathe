@@ -21,7 +21,10 @@
   "caution": "Caution",
   "safety": "Practise sitting or lying down, never while driving or in water. If you feel dizzy, stop and breathe normally. If you have heart or lung disease, are pregnant or have panic attacks, ask a doctor first. This app is not a medical device.",
   "sound": "Sound",
-  "vibration": "Vibration"
+  "vibration": "Vibration",
+  "info": "About",
+  "close": "Close",
+  "startExercise": "Start exercise"
  },
  "techniques": {
   "box": {

@@ -21,7 +21,10 @@
   "caution": "Opozorilo",
   "safety": "Vadite sede ali leže, nikoli med vožnjo ali v vodi. Ob vrtoglavici prenehajte in dihajte normalno. Pri boleznih srca ali pljuč, nosečnosti ali paniki se prej posvetujte z zdravnikom. Aplikacija ni medicinski pripomoček.",
   "sound": "Zvok",
-  "vibration": "Vibriranje"
+  "vibration": "Vibriranje",
+  "info": "Opis",
+  "close": "Zapri",
+  "startExercise": "Začni vajo"
  },
  "techniques": {
   "box": {

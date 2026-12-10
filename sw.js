@@ -1,5 +1,5 @@
 // Najprej omrežje, brez povezave iz predpomnilnika
-const CACHE = 'breathe-v1.2.0';
+const CACHE = 'breathe-v1.3.0';
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(CACHE);
   const langs = await (await fetch('lang/index.json')).json();
