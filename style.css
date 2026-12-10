@@ -1,0 +1,33 @@
+:root{color-scheme:light;--bg:#eaf1f4;--panel:#fbfdfd;--ink:#17323f;--soft:#4f6874;--line:#c9d9df;--in:#2f8f9d;--hold:#7a6fb0;--out:#d9825b}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1d27;--panel:#172a36;--ink:#e3eff2;--soft:#9bb3bd;--line:#2b4351;--in:#5cc3cf;--hold:#a99ee0;--out:#f0a47e}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:56rem;padding:env(safe-area-inset-top) 1rem calc(2rem + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);font:1rem/1.6 ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif}
+header{display:flex;gap:.5rem;align-items:center;padding:.75rem 0}
+h1{margin:0 auto 0 0;font-weight:300;font-size:2rem;letter-spacing:.04em}
+button,select,input{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:2rem;padding:.4rem .9rem}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--in);outline-offset:2px}
+main{display:grid;gap:1.5rem}
+@media(min-width:48rem){main{grid-template-columns:18rem 1fr}#info{grid-column:1/-1}}
+#list{display:grid;gap:.5rem;align-content:start}
+#list button{text-align:left;border-radius:1rem;padding:.7rem 1rem}
+#list button[aria-pressed=true]{border-color:var(--in);box-shadow:inset 0 0 0 1px var(--in)}
+.rhythm{display:flex;gap:3px;height:.4rem;margin-top:.4rem}
+.rhythm i{border-radius:1rem;background:var(--in)}
+.rhythm .hold,.rhythm .rest{background:var(--hold)}
+.rhythm .out{background:var(--out)}
+#stage{display:flex;flex-direction:column;align-items:center;gap:.75rem}
+.orb{position:relative;width:min(72vw,19rem);aspect-ratio:1;border:2px dashed var(--line);border-radius:50%;display:grid;place-items:center}
+#fill{position:absolute;inset:0;border-radius:50%;background:var(--in);opacity:.28;transform:scale(.45);transition-property:transform,background-color;transition-timing-function:ease-in-out}
+.center{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+#phase{font-size:1.5rem;font-weight:500}
+#count{font-size:3.5rem;font-weight:200;line-height:1.1;font-variant-numeric:tabular-nums;min-height:1.1em}
+#progress{margin:0;color:var(--soft);min-height:1.6em}
+#rounds{width:5rem}
+#start{background:var(--ink);color:var(--bg);padding:.7rem 3rem;font-size:1.15rem}
+#info{max-width:40rem}
+#info h2{font-weight:400;margin-bottom:.25rem}
+#info h3{font-size:1rem;margin:1rem 0 0}
+#info p,#info ul{margin:.25rem 0}
+footer{margin-top:2rem;color:var(--soft);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){#fill{transition-property:background-color;transform:scale(.8)}}

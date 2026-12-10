@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Breathe</title>
+<meta name="description" content="Dihalne vaje / Breathing exercises">
+<meta name="theme-color" content="#eaf1f4">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Breathe</h1>
+  <select id="lang"></select>
+  <button id="theme" type="button">◐</button>
+</header>
+<main>
+  <nav id="list"></nav>
+  <section id="stage">
+    <div class="orb"><div id="fill"></div><div class="center" aria-live="polite"><strong id="phase"></strong><span id="count"></span></div></div>
+    <p id="progress"></p>
+    <label><span data-t="rounds"></span> <input id="rounds" type="number" min="1" max="60" inputmode="numeric"></label>
+    <button id="start" type="button"></button>
+  </section>
+  <article id="info"></article>
+</main>
+<footer data-t="safety"></footer>
+<script src="app.js"></script>
+</body>
+</html>
