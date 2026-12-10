@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 (2026-12-10)
+- Prikaz približnega trajanja vaje
+- Število krogov se shrani za vsako tehniko
+- Gumba − in + za število krogov
+- Oznake namena ob tehnikah
+
 ## 1.3.0 (2026-12-10)
 - Opis tehnike se odpre v oknu od spodaj (gumb ⓘ); predvajalnik ostane na mestu
 

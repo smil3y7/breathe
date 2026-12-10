@@ -24,7 +24,10 @@
   "vibration": "Vibration",
   "info": "About",
   "close": "Close",
-  "startExercise": "Start exercise"
+  "startExercise": "Start exercise",
+  "about": "about {time}",
+  "less": "One round fewer",
+  "more": "One round more"
  },
  "techniques": {
   "box": {
@@ -35,7 +38,8 @@
     "Helps direct your attention",
     "May reduce the feeling of stress"
    ],
-   "caution": "If holding feels uncomfortable, choose another technique."
+   "caution": "If holding feels uncomfortable, choose another technique.",
+   "tag": "focus"
   },
   "478": {
    "name": "4-7-8 breathing",
@@ -45,7 +49,8 @@
     "The long exhale encourages relaxation",
     "May make falling asleep easier"
    ],
-   "caution": "Do no more than 4 rounds at first."
+   "caution": "Do no more than 4 rounds at first.",
+   "tag": "sleep"
   },
   "coherent": {
    "name": "Coherent breathing",
@@ -55,7 +60,8 @@
     "May increase heart rate variability",
     "Suits daily practice"
    ],
-   "caution": "Do not breathe too deeply."
+   "caution": "Do not breathe too deeply.",
+   "tag": "balance"
   },
   "long": {
    "name": "Extended exhale",
@@ -65,7 +71,8 @@
     "Helps slow your breathing",
     "May ease tension"
    ],
-   "caution": "If you run short of air, breathe at your own pace."
+   "caution": "If you run short of air, breathe at your own pace.",
+   "tag": "calm"
   },
   "sigh": {
    "name": "Physiological sigh",
@@ -75,7 +82,8 @@
     "May quickly lower tension",
     "Takes a few minutes or less"
    ],
-   "caution": "Keep the second inhale small and unforced."
+   "caution": "Keep the second inhale small and unforced.",
+   "tag": "quick relief"
   }
  }
 }

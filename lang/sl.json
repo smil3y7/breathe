@@ -24,7 +24,10 @@
   "vibration": "Vibriranje",
   "info": "Opis",
   "close": "Zapri",
-  "startExercise": "Začni vajo"
+  "startExercise": "Začni vajo",
+  "about": "približno {time}",
+  "less": "En krog manj",
+  "more": "En krog več"
  },
  "techniques": {
   "box": {
@@ -35,7 +38,8 @@
     "Pomaga usmeriti pozornost",
     "Lahko zmanjša občutek stresa"
    ],
-   "caution": "Če je zadrževanje neprijetno, ga skrajšajte ali izberite drugo tehniko."
+   "caution": "Če je zadrževanje neprijetno, ga skrajšajte ali izberite drugo tehniko.",
+   "tag": "zbranost"
   },
   "478": {
    "name": "Dihanje 4-7-8",
@@ -45,7 +49,8 @@
     "Dolg izdih spodbuja sproščanje",
     "Lahko olajša uspavanje"
    ],
-   "caution": "Na začetku naredite največ 4 kroge."
+   "caution": "Na začetku naredite največ 4 kroge.",
+   "tag": "spanje"
   },
   "coherent": {
    "name": "Koherentno dihanje",
@@ -55,7 +60,8 @@
     "Lahko poveča variabilnost srčnega utripa",
     "Primerno za vsakodnevno vadbo"
    ],
-   "caution": "Ne vdihujte pregloboko."
+   "caution": "Ne vdihujte pregloboko.",
+   "tag": "ravnovesje"
   },
   "long": {
    "name": "Podaljšan izdih",
@@ -65,7 +71,8 @@
     "Pomaga upočasniti dihanje",
     "Lahko zmanjša napetost"
    ],
-   "caution": "Če vam zmanjkuje sape, dihajte po svoje."
+   "caution": "Če vam zmanjkuje sape, dihajte po svoje.",
+   "tag": "umiritev"
   },
   "sigh": {
    "name": "Fiziološki vzdih",
@@ -75,7 +82,8 @@
     "Hitro lahko zmanjša občutek napetosti",
     "Vzame le nekaj minut ali manj"
    ],
-   "caution": "Drugi vdih naj bo majhen in brez siljenja."
+   "caution": "Drugi vdih naj bo majhen in brez siljenja.",
+   "tag": "hitra pomoč"
   }
  }
 }

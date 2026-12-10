@@ -23,7 +23,13 @@
     <h2 id="name"></h2>
     <div class="orb"><div id="fill"></div><div class="center" aria-live="polite"><strong id="phase"></strong><span id="count"></span></div></div>
     <p id="progress"></p>
-    <label><span data-t="rounds"></span> <input id="rounds" type="number" min="1" max="60" inputmode="numeric"></label>
+    <div id="stepper">
+      <label for="rounds" data-t="rounds"></label>
+      <button id="minus" type="button">−</button>
+      <input id="rounds" type="number" min="1" max="60" inputmode="numeric">
+      <button id="plus" type="button">+</button>
+    </div>
+    <p id="duration" aria-live="polite"></p>
     <div id="cues">
       <label><input id="sound" type="checkbox"> <span data-t="sound"></span></label>
       <label id="vibrateLabel"><input id="vibrate" type="checkbox"> <span data-t="vibration"></span></label>

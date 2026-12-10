@@ -6,7 +6,7 @@ const TECHNIQUES = [
   { id:'long',    rounds:12, phases:[['in',4],['out',6]] },
   { id:'sigh',    rounds:5,  phases:[['in',2],['in2',1],['out',6]] }
 ];
-const VERSION = '1.3.0';
+const VERSION = '1.4.0';
 const TONE = { in:523, in2:659, hold:440, out:330, rest:392, done:784 };
 const SIZE = { in:.85, in2:1, hold:null, out:.45, rest:null };
 const COLOR = { in:'--in', in2:'--in', hold:'--hold', out:'--out', rest:'--hold' };
@@ -20,14 +20,34 @@ let dict = {}, langs = [], tech = TECHNIQUES[0], timer = null, lock = null, show
 const t = k => dict.ui[k] ?? k;
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
 
+// število krogov se shrani za vsako tehniko posebej
+const clamp = (v, d) => Math.min(60, Math.max(1, parseInt(v) || d));
+const savedRounds = x => clamp(store.get('rounds-' + x.id), x.rounds);
+
+function showDuration(){
+  const n = clamp($('#rounds').value, tech.rounds);
+  const s = n * tech.phases.reduce((a, [,sec]) => a + sec, 0);
+  $('#duration').textContent = fill(t('about'), { time: s < 60 ? `${s} s` : `${Math.round(s / 60)} min` });
+}
+
+function setRounds(v){
+  const n = clamp(v, tech.rounds);
+  $('#rounds').value = n;
+  store.set('rounds-' + tech.id, n);
+  showDuration();
+}
+
 function render(){
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
   $('#lang').setAttribute('aria-label', t('language'));
   $('#theme').setAttribute('aria-label', t('theme'));
   $('#list').innerHTML = TECHNIQUES.map(x => {
     const name = dict.techniques[x.id].name;
-    return `<div class="item${x === tech ? ' active' : ''}"><button type="button" class="pick" data-id="${x.id}" aria-pressed="${x === tech}"><span class="title">${name}</span><span class="rhythm" aria-hidden="true">${x.phases.map(([p,s]) => `<i class="${p}" style="flex:${s}"></i>`).join('')}</span></button><button type="button" class="info" data-info="${x.id}" aria-label="${t('info')}: ${name}">ⓘ</button></div>`;
+    return `<div class="item${x === tech ? ' active' : ''}"><button type="button" class="pick" data-id="${x.id}" aria-pressed="${x === tech}"><span class="title">${name}<span class="tag">${dict.techniques[x.id].tag}</span></span><span class="rhythm" aria-hidden="true">${x.phases.map(([p,s]) => `<i class="${p}" style="flex:${s}"></i>`).join('')}</span></button><button type="button" class="info" data-info="${x.id}" aria-label="${t('info')}: ${name}">ⓘ</button></div>`;
   }).join('');
+  $('#minus').setAttribute('aria-label', t('less'));
+  $('#plus').setAttribute('aria-label', t('more'));
+  showDuration();
   $('#name').textContent = dict.techniques[tech.id].name;
   $('#version').textContent = `${t('version')} ${VERSION}`;
   if (!timer) reset();
@@ -64,8 +84,8 @@ async function keepAwake(){
 }
 
 function start(){
-  const rounds = Math.min(60, Math.max(1, parseInt($('#rounds').value) || tech.rounds));
-  $('#rounds').value = rounds;
+  setRounds($('#rounds').value);
+  const rounds = Number($('#rounds').value);
   try { audio ??= new AudioContext(); audio.resume() } catch {}
   document.body.classList.add('focus');
   scrollTo(0, 0);
@@ -107,7 +127,7 @@ function showInfo(id){
 function select(id){
   tech = TECHNIQUES.find(x => x.id === id) || TECHNIQUES[0];
   store.set('tech', tech.id);
-  $('#rounds').value = tech.rounds;
+  $('#rounds').value = savedRounds(tech);
   reset(); render();
 }
 
@@ -130,7 +150,7 @@ function setTheme(m){
   langs = await (await fetch('lang/index.json')).json();
   $('#lang').innerHTML = langs.map(l => `<option value="${l.code}">${l.label}</option>`).join('');
   tech = TECHNIQUES.find(x => x.id === store.get('tech')) || TECHNIQUES[0];
-  $('#rounds').value = tech.rounds;
+  $('#rounds').value = savedRounds(tech);
   for (const id of ['sound','vibrate']) {
     const el = $('#' + id);
     el.checked = store.get(id) !== 'off';
@@ -156,6 +176,10 @@ function setTheme(m){
     if (shown !== tech) select(shown.id);
     start();
   };
+  $('#minus').onclick = () => setRounds(Math.max(1, Number($('#rounds').value) - 1));
+  $('#plus').onclick = () => setRounds(Number($('#rounds').value) + 1);
+  $('#rounds').oninput = showDuration;
+  $('#rounds').onchange = e => setRounds(e.target.value);
   $('#start').onclick = () => timer ? reset() : start();
   document.addEventListener('visibilitychange', () => { if (timer && !document.hidden) keepAwake() });
   navigator.serviceWorker?.register('sw.js');

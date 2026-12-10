@@ -13,7 +13,8 @@ main{display:grid;gap:1.5rem}
 .item.active{border-color:var(--in);box-shadow:inset 0 0 0 1px var(--in)}
 .item{display:flex;align-items:center}
 #list .pick{flex:1;text-align:left;border:0;background:none;border-radius:1rem;padding:.7rem 1rem}
-.title{display:block}
+.title{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.tag{font-size:.75rem;color:var(--soft);border:1px solid var(--line);border-radius:1rem;padding:0 .6rem;white-space:nowrap}
 #list .info{flex:none;width:2.75rem;height:2.75rem;margin-right:.5rem;padding:0;border:0;background:none;font-size:1.4rem;color:var(--soft)}
 dialog{width:100%;max-width:34rem;max-height:85dvh;margin:auto auto 0;padding:0;border:1px solid var(--line);border-bottom:0;border-radius:1.5rem 1.5rem 0 0;background:var(--panel);color:var(--ink)}
 dialog[open]{animation:up .25s ease-out}
@@ -48,6 +49,11 @@ footer{margin-top:2rem;color:var(--soft);font-size:.85rem}
 #cues{display:flex;gap:1.5rem}
 #cues input{accent-color:var(--in)}
 #vibrateLabel[hidden]{display:none}
-.focus header,.focus #list,.focus footer,.focus #name,.focus #cues,.focus #stage label{display:none}
+.focus header,.focus #list,.focus footer,.focus #name,.focus #cues,.focus #stepper,.focus #duration{display:none}
 .focus{padding-bottom:env(safe-area-inset-bottom)}
 .focus #stage{min-height:100vh;min-height:100dvh;justify-content:center;border:0;background:none}
+#stepper{display:flex;align-items:center;gap:.5rem}
+#stepper button{width:2.75rem;height:2.75rem;padding:0;font-size:1.4rem;line-height:1;touch-action:manipulation}
+#rounds{width:4rem;text-align:center;appearance:textfield}
+#rounds::-webkit-inner-spin-button{appearance:none}
+#duration{margin:-.4rem 0 0;color:var(--soft)}
