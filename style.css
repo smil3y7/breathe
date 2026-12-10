@@ -62,3 +62,9 @@ header .icon{width:2.75rem;height:2.75rem;padding:0;font-size:1.3rem}
 .row input{width:1.4rem;height:1.4rem;accent-color:var(--in)}
 .row[hidden]{display:none}
 footer{text-align:center}
+header .icon,#list .info{display:grid;place-items:center}
+.buttons{display:flex;gap:.75rem}
+.buttons #start{padding-inline:2rem}
+#default{font-size:.85rem;color:var(--soft)}
+.focus #default{display:none}
+#again{background:var(--ink);color:var(--bg)}

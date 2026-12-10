@@ -19,7 +19,7 @@
   "how": "How to breathe",
   "benefits": "Possible benefits",
   "caution": "Caution",
-  "safety": "Practise sitting or lying down, never while driving or in water. If you feel dizzy, stop and breathe normally. If you have heart or lung disease, are pregnant or have panic attacks, ask a doctor first. This app is not a medical device.",
+  "safety": "Practise sitting or lying down. Do not practise while driving or in water. If you feel dizzy, stop and breathe normally. If you have heart or lung disease, are pregnant or have panic attacks, ask a doctor first. This app is not a medical device.",
   "sound": "Sound",
   "vibration": "Vibration",
   "info": "About",
@@ -35,7 +35,13 @@
   "aboutText": "Breathe guides you through simple breathing techniques for calm, focus and easing into sleep.",
   "howStart": "Choose a technique, set the number of rounds and press Start. The ⓘ button next to a technique explains it.",
   "privacy": "Your settings are stored only on your device.",
-  "safetyShort": "Never while driving or in water. Stop if you feel dizzy."
+  "safetyShort": "Do not practise while driving or in water. Stop if you feel dizzy.",
+  "pause": "Pause",
+  "resume": "Resume",
+  "paused": "Paused",
+  "again": "Repeat",
+  "duration": "Duration",
+  "restore": "Default: {n}"
  },
  "techniques": {
   "box": {

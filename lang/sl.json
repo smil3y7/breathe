@@ -19,7 +19,7 @@
   "how": "Kako dihati",
   "benefits": "Možne koristi",
   "caution": "Opozorilo",
-  "safety": "Vadite sede ali leže, nikoli med vožnjo ali v vodi. Ob vrtoglavici prenehajte in dihajte normalno. Pri boleznih srca ali pljuč, nosečnosti ali paniki se prej posvetujte z zdravnikom. Aplikacija ni medicinski pripomoček.",
+  "safety": "Vadite sede ali leže. Ne vadite med vožnjo ali v vodi. Ob vrtoglavici prenehajte in dihajte normalno. Pri boleznih srca ali pljuč, nosečnosti ali paniki se prej posvetujte z zdravnikom. Aplikacija ni medicinski pripomoček.",
   "sound": "Zvok",
   "vibration": "Vibriranje",
   "info": "Opis",
@@ -35,7 +35,13 @@
   "aboutText": "Breathe vas vodi skozi preproste dihalne tehnike za umirjanje, zbranost in lažji prehod v spanje.",
   "howStart": "Izberite tehniko, nastavite število krogov in pritisnite Začni. Opis tehnike odprete z gumbom ⓘ ob njenem imenu.",
   "privacy": "Nastavitve se shranijo samo v vaši napravi.",
-  "safetyShort": "Nikoli med vožnjo ali v vodi. Ob vrtoglavici prenehajte."
+  "safetyShort": "Ne vadite med vožnjo ali v vodi. Ob vrtoglavici prenehajte.",
+  "pause": "Premor",
+  "resume": "Nadaljuj",
+  "paused": "Na premoru",
+  "again": "Ponovi",
+  "duration": "Trajanje",
+  "restore": "Privzeto: {n}"
  },
  "techniques": {
   "box": {

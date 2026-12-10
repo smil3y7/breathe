@@ -6,7 +6,7 @@ const TECHNIQUES = [
   { id:'long',    rounds:12, phases:[['in',4],['out',6]] },
   { id:'sigh',    rounds:5,  phases:[['in',2],['in2',1],['out',6]] }
 ];
-const VERSION = '1.5.0';
+const VERSION = '1.6.0';
 const TONE = { in:523, in2:659, hold:440, out:330, rest:392, done:784 };
 const SIZE = { in:.85, in2:1, hold:null, out:.45, rest:null };
 const COLOR = { in:'--in', in2:'--in', hold:'--hold', out:'--out', rest:'--hold' };
@@ -15,7 +15,7 @@ const store = {
   get(k){ try { return localStorage.getItem(k) } catch { return null } },
   set(k,v){ try { localStorage.setItem(k,v) } catch {} }
 };
-let dict = {}, langs = [], tech = TECHNIQUES[0], timer = null, lock = null, shown = null, audio = null;
+let dict = {}, langs = [], tech = TECHNIQUES[0], timer = null, lock = null, shown = null, togglePause = null, audio = null;
 
 const t = k => dict.ui[k] ?? k;
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
@@ -28,6 +28,9 @@ function showDuration(){
   const n = clamp($('#rounds').value, tech.rounds);
   const s = n * tech.phases.reduce((a, [,sec]) => a + sec, 0);
   $('#duration').textContent = fill(t('about'), { time: s < 60 ? `${s} s` : `${Math.round(s / 60)} min` });
+  const d = $('#default');
+  d.textContent = fill(t('restore'), { n: tech.rounds });
+  d.style.visibility = n === tech.rounds ? 'hidden' : 'visible';
 }
 
 function setRounds(v){
@@ -43,7 +46,7 @@ function render(){
   $('#settingsBtn').setAttribute('aria-label', t('settings'));
   $('#list').innerHTML = TECHNIQUES.map(x => {
     const name = dict.techniques[x.id].name;
-    return `<div class="item${x === tech ? ' active' : ''}"><button type="button" class="pick" data-id="${x.id}" aria-pressed="${x === tech}"><span class="title">${name}<span class="tag">${dict.techniques[x.id].tag}</span></span><span class="rhythm" aria-hidden="true">${x.phases.map(([p,s]) => `<i class="${p}" style="flex:${s}"></i>`).join('')}</span></button><button type="button" class="info" data-info="${x.id}" aria-label="${t('info')}: ${name}">ⓘ</button></div>`;
+    return `<div class="item${x === tech ? ' active' : ''}"><button type="button" class="pick" data-id="${x.id}" aria-pressed="${x === tech}"><span class="title">${name}<span class="tag">${dict.techniques[x.id].tag}</span></span><span class="rhythm" aria-hidden="true">${x.phases.map(([p,s]) => `<i class="${p}" style="flex:${s}"></i>`).join('')}</span></button><button type="button" class="info" data-info="${x.id}" aria-label="${t('info')}: ${name}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01"/></svg></button></div>`;
   }).join('');
   $('#minus').setAttribute('aria-label', t('less'));
   $('#plus').setAttribute('aria-label', t('more'));
@@ -73,6 +76,7 @@ function reset(msg = 'ready'){
   $('#phase').textContent = t(msg);
   $('#count').textContent = ''; $('#progress').textContent = '';
   $('#start').textContent = t('start');
+  $('#pause').hidden = true; togglePause = null;
   if (document.body.classList.contains('focus')) {
     document.body.classList.remove('focus');
     $('#stage').scrollIntoView({block:'nearest'});
@@ -93,11 +97,30 @@ function start(){
   const steps = [{p:'prepare', s:3, r:1}];
   for (let r = 1; r <= rounds; r++) tech.phases.forEach(([p,s]) => steps.push({p,s,r}));
   let i = -1, end = Date.now();
+  let left = 0, cur = 'prepare';
+  togglePause = () => {
+    const f = $('#fill');
+    if (!left) {
+      left = Math.max(1, end - Date.now());
+      const now = getComputedStyle(f).transform;
+      f.style.transitionDuration = '0s';
+      f.style.transform = now;
+    } else {
+      end = Date.now() + left;
+      f.style.transitionDuration = left / 1000 + 's';
+      if (SIZE[cur]) f.style.transform = `scale(${SIZE[cur]})`;
+      left = 0;
+    }
+    $('#phase').textContent = t(left ? 'paused' : cur);
+    $('#pause').textContent = t(left ? 'resume' : 'pause');
+  };
   const tick = () => {
+    if (left) return;
     const now = Date.now();
     if (now >= end) {
       const step = steps[++i];
-      if (!step) { cue('done'); return reset('done') }
+      if (!step) { cue('done'); reset('done'); return showDone(rounds) }
+      cur = step.p;
       cue(step.p);
       end += step.s * 1000;
       const f = $('#fill');
@@ -111,6 +134,8 @@ function start(){
   };
   timer = setInterval(tick, 100); tick();
   $('#start').textContent = t('stop');
+  $('#pause').textContent = t('pause');
+  $('#pause').hidden = false;
   keepAwake();
 }
 
@@ -122,6 +147,13 @@ function showInfo(id){
     ['purpose','how','benefits','caution'].map(k => `<h3>${t(k)}</h3>` + (Array.isArray(d[k]) ? `<ul>${d[k].map(i => `<li>${i}</li>`).join('')}</ul>` : `<p>${d[k]}</p>`)).join('');
   $('#sheet').showModal();
   $('#sheet').scrollTop = 0;
+}
+
+function showDone(rounds){
+  const s = rounds * tech.phases.reduce((a, [,sec]) => a + sec, 0);
+  const time = s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`;
+  $('#doneSummary').textContent = `${dict.techniques[tech.id].name}. ${t('rounds')}: ${rounds}. ${t('duration')}: ${time}.`;
+  $('#done').showModal();
 }
 
 function select(id){
@@ -184,6 +216,9 @@ function setTheme(m){
   $('#plus').onclick = () => setRounds(Number($('#rounds').value) + 1);
   $('#rounds').oninput = showDuration;
   $('#rounds').onchange = e => setRounds(e.target.value);
+  $('#pause').onclick = () => togglePause?.();
+  $('#default').onclick = () => setRounds(tech.rounds);
+  $('#again').onclick = () => { $('#done').close(); start() };
   $('#start').onclick = () => timer ? reset() : start();
   document.addEventListener('visibilitychange', () => { if (timer && !document.hidden) keepAwake() });
   navigator.serviceWorker?.register('sw.js');

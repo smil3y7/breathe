@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0 (2026-12-10)
+- Premor in nadaljevanje
+- Zaključni zaslon z gumbom Ponovi
+- Povrnitev privzetega števila krogov
+- Poravnane ikone in jasnejše varnostno opozorilo
+
 ## 1.5.0 (2026-12-10)
 - Okno »O aplikaciji«
 - Nastavitve: jezik, tema, zvok, vibriranje
