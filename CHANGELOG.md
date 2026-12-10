@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.8.0 (2026-12-10)
+- Predogledna slika in opis za deljenje povezave (breathe-wave.vercel.app)
+
 ## 1.7.0 (2026-12-10)
 - Nova ikona (val dihanja), tudi v glavi aplikacije
 
