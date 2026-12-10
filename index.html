@@ -14,8 +14,8 @@
 <body>
 <header>
   <h1>Breathe</h1>
-  <select id="lang"></select>
-  <button id="theme" type="button">◐</button>
+  <button id="aboutBtn" class="icon" type="button">ⓘ</button>
+  <button id="settingsBtn" class="icon" type="button">⚙</button>
 </header>
 <main>
   <nav id="list"></nav>
@@ -30,17 +30,31 @@
       <button id="plus" type="button">+</button>
     </div>
     <p id="duration" aria-live="polite"></p>
-    <div id="cues">
-      <label><input id="sound" type="checkbox"> <span data-t="sound"></span></label>
-      <label id="vibrateLabel"><input id="vibrate" type="checkbox"> <span data-t="vibration"></span></label>
-    </div>
     <button id="start" type="button"></button>
   </section>
 </main>
-<footer>
-  <p data-t="safety"></p>
-  <p id="version"></p>
-</footer>
+<footer><p data-t="safetyShort"></p></footer>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <div class="sheet">
+    <h2 id="aboutTitle" data-t="aboutTitle"></h2>
+    <p data-t="aboutText"></p>
+    <p data-t="howStart"></p>
+    <p data-t="safety"></p>
+    <p data-t="privacy"></p>
+    <p id="version"></p>
+    <div class="actions"><button class="closer" type="button" data-t="close" autofocus></button></div>
+  </div>
+</dialog>
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <div class="sheet">
+    <h2 id="settingsTitle" data-t="settings"></h2>
+    <label class="row"><span data-t="language"></span> <select id="lang"></select></label>
+    <label class="row"><span data-t="theme"></span> <select id="theme"><option value="light" data-t="light"></option><option value="dark" data-t="dark"></option></select></label>
+    <label class="row"><span data-t="sound"></span> <input id="sound" type="checkbox"></label>
+    <label class="row" id="vibrateLabel"><span data-t="vibration"></span> <input id="vibrate" type="checkbox"></label>
+    <div class="actions"><button class="closer" type="button" data-t="close" autofocus></button></div>
+  </div>
+</dialog>
 <dialog id="sheet" aria-labelledby="sheetTitle">
   <div class="sheet">
     <h2 id="sheetTitle"></h2>

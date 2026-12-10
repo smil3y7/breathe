@@ -2,7 +2,7 @@
  "ui": {
   "language": "Jezik",
   "version": "Različica",
-  "theme": "Svetla ali temna tema",
+  "theme": "Tema",
   "rounds": "Število krogov",
   "start": "Začni",
   "stop": "Ustavi",
@@ -27,7 +27,15 @@
   "startExercise": "Začni vajo",
   "about": "približno {time}",
   "less": "En krog manj",
-  "more": "En krog več"
+  "more": "En krog več",
+  "light": "Svetla",
+  "dark": "Temna",
+  "settings": "Nastavitve",
+  "aboutTitle": "O aplikaciji",
+  "aboutText": "Breathe vas vodi skozi preproste dihalne tehnike za umirjanje, zbranost in lažji prehod v spanje.",
+  "howStart": "Izberite tehniko, nastavite število krogov in pritisnite Začni. Opis tehnike odprete z gumbom ⓘ ob njenem imenu.",
+  "privacy": "Nastavitve se shranijo samo v vaši napravi.",
+  "safetyShort": "Nikoli med vožnjo ali v vodi. Ob vrtoglavici prenehajte."
  },
  "techniques": {
   "box": {

@@ -2,7 +2,7 @@
  "ui": {
   "language": "Language",
   "version": "Version",
-  "theme": "Light or dark theme",
+  "theme": "Theme",
   "rounds": "Rounds",
   "start": "Start",
   "stop": "Stop",
@@ -27,7 +27,15 @@
   "startExercise": "Start exercise",
   "about": "about {time}",
   "less": "One round fewer",
-  "more": "One round more"
+  "more": "One round more",
+  "light": "Light",
+  "dark": "Dark",
+  "settings": "Settings",
+  "aboutTitle": "About",
+  "aboutText": "Breathe guides you through simple breathing techniques for calm, focus and easing into sleep.",
+  "howStart": "Choose a technique, set the number of rounds and press Start. The ⓘ button next to a technique explains it.",
+  "privacy": "Your settings are stored only on your device.",
+  "safetyShort": "Never while driving or in water. Stop if you feel dizzy."
  },
  "techniques": {
   "box": {

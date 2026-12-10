@@ -6,7 +6,7 @@ const TECHNIQUES = [
   { id:'long',    rounds:12, phases:[['in',4],['out',6]] },
   { id:'sigh',    rounds:5,  phases:[['in',2],['in2',1],['out',6]] }
 ];
-const VERSION = '1.4.0';
+const VERSION = '1.5.0';
 const TONE = { in:523, in2:659, hold:440, out:330, rest:392, done:784 };
 const SIZE = { in:.85, in2:1, hold:null, out:.45, rest:null };
 const COLOR = { in:'--in', in2:'--in', hold:'--hold', out:'--out', rest:'--hold' };
@@ -39,8 +39,8 @@ function setRounds(v){
 
 function render(){
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
-  $('#lang').setAttribute('aria-label', t('language'));
-  $('#theme').setAttribute('aria-label', t('theme'));
+  $('#aboutBtn').setAttribute('aria-label', t('aboutTitle'));
+  $('#settingsBtn').setAttribute('aria-label', t('settings'));
   $('#list').innerHTML = TECHNIQUES.map(x => {
     const name = dict.techniques[x.id].name;
     return `<div class="item${x === tech ? ' active' : ''}"><button type="button" class="pick" data-id="${x.id}" aria-pressed="${x === tech}"><span class="title">${name}<span class="tag">${dict.techniques[x.id].tag}</span></span><span class="rhythm" aria-hidden="true">${x.phases.map(([p,s]) => `<i class="${p}" style="flex:${s}"></i>`).join('')}</span></button><button type="button" class="info" data-info="${x.id}" aria-label="${t('info')}: ${name}">ⓘ</button></div>`;
@@ -142,6 +142,7 @@ async function setLang(code){
 
 function setTheme(m){
   document.documentElement.dataset.theme = m;
+  $('#theme').value = m;
   $('meta[name=theme-color]').content = m === 'dark' ? '#0f1d27' : '#eaf1f4';
 }
 
@@ -161,7 +162,7 @@ function setTheme(m){
   await setLang(store.get('lang') || navigator.language.slice(0,2));
 
   $('#lang').onchange = e => setLang(e.target.value);
-  $('#theme').onclick = () => { const m = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; setTheme(m); store.set('theme', m) };
+  $('#theme').onchange = e => { setTheme(e.target.value); store.set('theme', e.target.value) };
   $('#list').onclick = e => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -169,8 +170,11 @@ function setTheme(m){
     select(b.dataset.id);
     $(`[data-id="${tech.id}"]`).focus({preventScroll:true});
   };
+  $('#aboutBtn').onclick = () => $('#about').showModal();
+  $('#settingsBtn').onclick = () => $('#settings').showModal();
   $('#close').onclick = () => $('#sheet').close();
-  $('#sheet').onclick = e => { if (e.target.id === 'sheet') e.target.close() };
+  document.querySelectorAll('.closer').forEach(b => b.onclick = () => b.closest('dialog').close());
+  document.querySelectorAll('dialog').forEach(d => d.onclick = e => { if (e.target === d) d.close() });
   $('#go').onclick = () => {
     $('#sheet').close();
     if (shown !== tech) select(shown.id);

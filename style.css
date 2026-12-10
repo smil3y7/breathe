@@ -57,3 +57,8 @@ footer{margin-top:2rem;color:var(--soft);font-size:.85rem}
 #rounds{width:4rem;text-align:center;appearance:textfield}
 #rounds::-webkit-inner-spin-button{appearance:none}
 #duration{margin:-.4rem 0 0;color:var(--soft)}
+header .icon{width:2.75rem;height:2.75rem;padding:0;font-size:1.3rem}
+.row{display:flex;justify-content:space-between;align-items:center;min-height:3rem;border-bottom:1px solid var(--line)}
+.row input{width:1.4rem;height:1.4rem;accent-color:var(--in)}
+.row[hidden]{display:none}
+footer{text-align:center}

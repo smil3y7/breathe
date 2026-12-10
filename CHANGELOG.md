@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 (2026-12-10)
+- Okno »O aplikaciji«
+- Nastavitve: jezik, tema, zvok, vibriranje
+- Krajše opozorilo na dnu strani
+
 ## 1.4.0 (2026-12-10)
 - Prikaz približnega trajanja vaje
 - Število krogov se shrani za vsako tehniko
