@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.1 (2026-12-10)
+- Gumb za namestitev je majhna ikona v glavi
+
+## 1.9.0 (2026-12-10)
+- Gumb Namesti aplikacijo z navodili za posamezne naprave
+- Preobleke: Jezero, Gozd, Zarja, Kamen
+
 ## 1.8.0 (2026-12-10)
 - Predogledna slika in opis za deljenje povezave (breathe-wave.vercel.app)
 

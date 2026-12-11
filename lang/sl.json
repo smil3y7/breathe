@@ -41,7 +41,17 @@
   "paused": "Na premoru",
   "again": "Ponovi",
   "duration": "Trajanje",
-  "restore": "Privzeto: {n}"
+  "restore": "Privzeto: {n}",
+  "install": "Namesti aplikacijo",
+  "skin": "Preobleka",
+  "skin_lake": "Jezero",
+  "skin_forest": "Gozd",
+  "skin_dawn": "Zarja",
+  "skin_stone": "Kamen",
+  "install_inapp": "Ta vgrajeni brskalnik ne omogoča namestitve. V meniju (⋮ ali ⋯) izberite odpiranje v Chromu ali Safariju in tam znova pritisnite Namesti aplikacijo.",
+  "install_ios": "Pritisnite gumb za deljenje (ponekod pod ⋯) in izberite Dodaj na začetni zaslon.",
+  "install_android": "Odprite meni brskalnika (⋮) in izberite Namesti aplikacijo ali Dodaj na začetni zaslon. Če je aplikacija že nameščena, jo poiščite med aplikacijami.",
+  "install_desktop": "V naslovni vrstici ali meniju brskalnika poiščite možnost Namesti. Če je ni, jo poskusite v Chromu ali Edgeu."
  },
  "techniques": {
   "box": {

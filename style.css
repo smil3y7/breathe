@@ -69,3 +69,11 @@ header .icon,#list .info{display:grid;place-items:center}
 .focus #default{display:none}
 #again{background:var(--ink);color:var(--bg)}
 h1{display:flex;align-items:center;gap:.6rem}
+:root[data-skin=forest]{--bg:#edf2ec;--panel:#fbfdfa;--ink:#1f3327;--soft:#55695b;--line:#ccd9cc;--in:#3f8a5c;--hold:#8a8236;--out:#a96f46}
+:root[data-skin=forest][data-theme=dark]{--bg:#122019;--panel:#1b2d23;--ink:#e6efe8;--soft:#a3b8a9;--line:#2f4638;--in:#7fc79a;--hold:#c8c27a;--out:#c99a74}
+:root[data-skin=dawn]{--bg:#f8eeee;--panel:#fffafa;--ink:#3d2433;--soft:#73586a;--line:#e4d0d6;--in:#b8742a;--hold:#c2536a;--out:#7455a3}
+:root[data-skin=dawn][data-theme=dark]{--bg:#241721;--panel:#33222f;--ink:#f5e8ee;--soft:#c2a9b8;--line:#4b3344;--in:#f2b66d;--hold:#e88a9a;--out:#a58ad0}
+:root[data-skin=stone]{--bg:#eeeeef;--panel:#fcfcfc;--ink:#1e2023;--soft:#5c5f65;--line:#d3d4d7;--in:#2f3237;--hold:#6f737a;--out:#9a9da3}
+:root[data-skin=stone][data-theme=dark]{--bg:#18191b;--panel:#232527;--ink:#ececee;--soft:#a9abb0;--line:#3a3c40;--in:#e4e5e7;--hold:#a6a9ae;--out:#6f737a}
+.focus #install{display:none}
+#install[hidden]{display:none}

@@ -41,7 +41,17 @@
   "paused": "Paused",
   "again": "Repeat",
   "duration": "Duration",
-  "restore": "Default: {n}"
+  "restore": "Default: {n}",
+  "install": "Install app",
+  "skin": "Colour style",
+  "skin_lake": "Lake",
+  "skin_forest": "Forest",
+  "skin_dawn": "Dawn",
+  "skin_stone": "Stone",
+  "install_inapp": "This in-app browser cannot install apps. Use the menu (⋮ or ⋯) to open the page in Chrome or Safari, then press Install app again.",
+  "install_ios": "Tap the Share button (sometimes under ⋯) and choose Add to Home Screen.",
+  "install_android": "Open the browser menu (⋮) and choose Install app or Add to Home screen. If it is already installed, look for it among your apps.",
+  "install_desktop": "Look for Install in the address bar or browser menu. If there is none, try Chrome or Edge."
  },
  "techniques": {
   "box": {

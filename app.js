@@ -6,7 +6,7 @@ const TECHNIQUES = [
   { id:'long',    rounds:12, phases:[['in',4],['out',6]] },
   { id:'sigh',    rounds:5,  phases:[['in',2],['in2',1],['out',6]] }
 ];
-const VERSION = '1.8.0';
+const VERSION = '1.9.1';
 const TONE = { in:523, in2:659, hold:440, out:330, rest:392, done:784 };
 const SIZE = { in:.85, in2:1, hold:null, out:.45, rest:null };
 const COLOR = { in:'--in', in2:'--in', hold:'--hold', out:'--out', rest:'--hold' };
@@ -43,6 +43,8 @@ function setRounds(v){
 function render(){
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
   $('#aboutBtn').setAttribute('aria-label', t('aboutTitle'));
+  $('#install').setAttribute('aria-label', t('install'));
+  $('#install').title = t('install');
   $('#settingsBtn').setAttribute('aria-label', t('settings'));
   $('#list').innerHTML = TECHNIQUES.map(x => {
     const name = dict.techniques[x.id].name;
@@ -172,14 +174,46 @@ async function setLang(code){
   reset(); render();
 }
 
+function syncColor(){
+  $('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+}
+
+function setSkin(name){
+  const skin = ['forest','dawn','stone'].includes(name) ? name : 'lake';
+  document.documentElement.dataset.skin = skin;
+  $('#skin').value = skin;
+  syncColor();
+}
+
+// namestitev PWA
+let installPrompt = null;
+const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e });
+addEventListener('appinstalled', () => { installPrompt = null; $('#install').hidden = true });
+
+async function install(){
+  if (installPrompt) {
+    const p = installPrompt; installPrompt = null;
+    p.prompt();
+    return;
+  }
+  const ua = navigator.userAgent;
+  const kind = /FBAN|FBAV|FB_IAB|Instagram|Messenger/.test(ua) ? 'inapp'
+    : /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios'
+    : /Android/.test(ua) ? 'android' : 'desktop';
+  $('#installText').textContent = t('install_' + kind);
+  $('#installHelp').showModal();
+}
+
 function setTheme(m){
   document.documentElement.dataset.theme = m;
   $('#theme').value = m;
-  $('meta[name=theme-color]').content = m === 'dark' ? '#0f1d27' : '#eaf1f4';
+  syncColor();
 }
 
 (async () => {
   setTheme(store.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  setSkin(store.get('skin'));
   langs = await (await fetch('lang/index.json')).json();
   $('#lang').innerHTML = langs.map(l => `<option value="${l.code}">${l.label}</option>`).join('');
   tech = TECHNIQUES.find(x => x.id === store.get('tech')) || TECHNIQUES[0];
@@ -219,6 +253,9 @@ function setTheme(m){
   $('#pause').onclick = () => togglePause?.();
   $('#default').onclick = () => setRounds(tech.rounds);
   $('#again').onclick = () => { $('#done').close(); start() };
+  $('#skin').onchange = e => { setSkin(e.target.value); store.set('skin', e.target.value) };
+  $('#install').onclick = install;
+  $('#install').hidden = installed();
   $('#start').onclick = () => timer ? reset() : start();
   document.addEventListener('visibilitychange', () => { if (timer && !document.hidden) keepAwake() });
   navigator.serviceWorker?.register('sw.js');
